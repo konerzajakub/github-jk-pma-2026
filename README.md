@@ -50,6 +50,7 @@
 - Úkol 010: sdílený seznam úkolů s cloudovou databází Firestore [MyApp010aSharedTaskList](MyApp010aSharedTaskList)
   - Přidání, odškrtnutí a smazání úkolu, seznam se mezi zařízeními synchronizuje v reálném čase
   - Soubor `google-services.json` v repozitáři není, pro spuštění je potřeba vlastní Firebase projekt
+  - Navíc: priorita úkolu a notifikace. Při přidání se vybere nízká, střední nebo vysoká priorita, v seznamu je vidět barevně, a po dokončení úkolu přijde notifikace.
 
 ## 9. cvičení (3. 12. 2026)
 

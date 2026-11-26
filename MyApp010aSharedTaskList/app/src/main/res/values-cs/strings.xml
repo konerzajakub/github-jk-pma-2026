@@ -3,4 +3,17 @@
     <string name="hint_new_task">Nový úkol…</string>
     <string name="btn_add">Přidat</string>
     <string name="delete_task">Smazat úkol</string>
+    <string name="label_priority">Priorita</string>
+    <string name="priority_low">Nízká</string>
+    <string name="priority_medium">Střední</string>
+    <string name="priority_high">Vysoká</string>
+    <string name="priority_text">Priorita: %1$s</string>
+    <string-array name="priorities">
+        <item>@string/priority_low</item>
+        <item>@string/priority_medium</item>
+        <item>@string/priority_high</item>
+    </string-array>
+    <string name="channel_name">Upozornění na úkoly</string>
+    <string name="notification_done_title">Úkol dokončen</string>
+    <string name="notification_done_text">Úkol „%1$s“ byl označen jako hotový.</string>
 </resources>

@@ -3,4 +3,17 @@
     <string name="hint_new_task">New task…</string>
     <string name="btn_add">Add</string>
     <string name="delete_task">Delete task</string>
+    <string name="label_priority">Priority</string>
+    <string name="priority_low">Low</string>
+    <string name="priority_medium">Medium</string>
+    <string name="priority_high">High</string>
+    <string name="priority_text">Priority: %1$s</string>
+    <string-array name="priorities">
+        <item>@string/priority_low</item>
+        <item>@string/priority_medium</item>
+        <item>@string/priority_high</item>
+    </string-array>
+    <string name="channel_name">Task Notifications</string>
+    <string name="notification_done_title">Task completed</string>
+    <string name="notification_done_text">Task “%1$s” was marked as done.</string>
 </resources>
