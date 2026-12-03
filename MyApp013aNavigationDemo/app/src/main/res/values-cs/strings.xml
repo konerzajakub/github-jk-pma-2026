@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Ukázka navigace</string>
+    <string name="menu_home">Domů</string>
+    <string name="menu_profile">Profil</string>
+    <string name="menu_settings">Nastavení</string>
+    <string name="menu_about">O aplikaci</string>
+    <string name="home_text">DOMŮ FRAGMENT</string>
+    <string name="profile_text">PROFIL FRAGMENT</string>
+    <string name="settings_text">NASTAVENÍ FRAGMENT</string>
+    <string name="about_text">O APLIKACI FRAGMENT</string>
+    <string name="hint_name">Tvoje jméno</string>
+    <string name="btn_greeting">Zobrazit pozdrav</string>
+    <string name="greeting_title">Pozdrav</string>
+    <string name="greeting_text">Ahoj, %1$s!</string>
+    <string name="enter_name">Nejdřív zadej jméno!</string>
+</resources>

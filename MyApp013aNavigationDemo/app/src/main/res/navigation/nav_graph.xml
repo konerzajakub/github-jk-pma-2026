@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.myapp013anavigationdemo.ui.HomeFragment"
+        android:label="@string/menu_home" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.myapp013anavigationdemo.ui.ProfileFragment"
+        android:label="@string/menu_profile">
+
+        <!-- prechod z profilu na obrazovku s pozdravem -->
+        <action
+            android:id="@+id/action_profile_to_greeting"
+            app:destination="@id/greetingFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.example.myapp013anavigationdemo.ui.SettingsFragment"
+        android:label="@string/menu_settings" />
+
+    <fragment
+        android:id="@+id/aboutFragment"
+        android:name="com.example.myapp013anavigationdemo.ui.AboutFragment"
+        android:label="@string/menu_about" />
+
+    <!-- obrazovka navic, dostane jmeno z profilu -->
+    <fragment
+        android:id="@+id/greetingFragment"
+        android:name="com.example.myapp013anavigationdemo.ui.GreetingFragment"
+        android:label="@string/greeting_title">
+
+        <argument
+            android:name="name"
+            app:argType="string"
+            android:defaultValue="" />
+    </fragment>
+
+</navigation>

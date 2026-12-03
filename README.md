@@ -60,3 +60,7 @@
   - Náhodné číslo 1 až 10, po tipu Toast Správně nebo Vedle s nápovědou větší/menší
   - Po výhře se vygeneruje nové číslo a pokusy se vynulují
   - Navíc: počet pokusů na obrazovce a tlačítko Nová hra
+- Úkol 013: navigace mezi obrazovkami [MyApp013aNavigationDemo](MyApp013aNavigationDemo)
+  - Čtyři obrazovky Domů, Profil, Nastavení a O aplikaci přes Navigation Component
+  - Přepínání spodní lištou i vysouvacím bočním menu, název obrazovky je v horní liště
+  - Navíc: na profilu se zadá jméno a pošle se na obrazovku s pozdravem, zpět se jde šipkou
