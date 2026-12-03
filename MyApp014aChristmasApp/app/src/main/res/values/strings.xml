@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Christmas Carp</string>
+
+    <string name="menu_title">Menu</string>
+    <string name="game_title">Scaling</string>
+    <string name="result_title">Done</string>
+    <string name="about_title">About</string>
+
+    <string name="welcome">Merry Christmas!</string>
+    <string name="welcome_text">Drag the scales off the carp with your finger. Pull a scale far enough and it flies away.</string>
+    <string name="best_time">Best time: %1$.1f s</string>
+    <string name="best_time_none">Best time: none yet</string>
+    <string name="carp_count">Carps scaled: %1$d</string>
+    <string name="btn_play">Play</string>
+    <string name="btn_about">About</string>
+
+    <string name="scales_left">Scales left: %1$d</string>
+    <string name="carp_description">Carp</string>
+    <string name="scale_description">Scale</string>
+
+    <string name="result_text">The carp is ready for Christmas Eve!</string>
+    <string name="result_time">Your time: %1$.1f s</string>
+    <string name="new_record">New record!</string>
+    <string name="btn_again">Another carp</string>
+    <string name="btn_menu">Back to menu</string>
+
+    <string name="about_text">A small Christmas game. The scales are placed on the carp randomly, so every game is different. The best time and the number of scaled carps are saved with DataStore.</string>
+    <string name="image_source_title">Image source</string>
+    <string name="image_source">Carp: \"202201 Common carp\" by DataBase Center for Life Science (DBCLS), Wikimedia Commons, licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Cropped and resized.\nhttps://commons.wikimedia.org/wiki/File:202201_Common_carp.svg</string>
+</resources>

@@ -65,6 +65,10 @@
   - Čtyři obrazovky Domů, Profil, Nastavení a O aplikaci přes Navigation Component
   - Přepínání spodní lištou i vysouvacím bočním menu, název obrazovky je v horní liště
   - Navíc: na profilu se zadá jméno a pošle se na obrazovku s pozdravem, zpět se jde šipkou
+- Úkol 014: vánoční aplikace Odšupinatění kapra [MyApp014aChristmasApp](MyApp014aChristmasApp)
+  - Šupiny se prstem stahují z kapra, odtažená šupina odletí a po poslední se ukáže čas
+  - Šupiny jsou na kaprovi rozmístěné náhodně, každá hra je jiná, je to i vlastní aplikace s náhodností k úkolu 012
+  - Menu, hra, výsledek a O aplikaci přes Navigation Component, nejlepší čas a počet kaprů se ukládají v DataStore
 
 ## Semestrální projekt
 

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/menuFragment">
+
+    <fragment
+        android:id="@+id/menuFragment"
+        android:name="com.example.myapp014achristmasapp.ui.MenuFragment"
+        android:label="@string/menu_title">
+
+        <action
+            android:id="@+id/action_menu_to_game"
+            app:destination="@id/gameFragment" />
+
+        <action
+            android:id="@+id/action_menu_to_about"
+            app:destination="@id/aboutFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/gameFragment"
+        android:name="com.example.myapp014achristmasapp.ui.GameFragment"
+        android:label="@string/game_title">
+
+        <!-- hra se po dohrani zavre, zpet z vysledku se jde rovnou do menu -->
+        <action
+            android:id="@+id/action_game_to_result"
+            app:destination="@id/resultFragment"
+            app:popUpTo="@id/gameFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/resultFragment"
+        android:name="com.example.myapp014achristmasapp.ui.ResultFragment"
+        android:label="@string/result_title">
+
+        <argument
+            android:name="timeMs"
+            app:argType="long"
+            android:defaultValue="0L" />
+
+        <argument
+            android:name="newRecord"
+            app:argType="boolean"
+            android:defaultValue="false" />
+
+        <action
+            android:id="@+id/action_result_to_game"
+            app:destination="@id/gameFragment"
+            app:popUpTo="@id/resultFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/aboutFragment"
+        android:name="com.example.myapp014achristmasapp.ui.AboutFragment"
+        android:label="@string/about_title" />
+
+</navigation>

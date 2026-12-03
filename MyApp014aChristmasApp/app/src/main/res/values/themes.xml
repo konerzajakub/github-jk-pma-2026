@@ -1,0 +1,16 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.MyApp014aChristmasApp" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Vánoční barvy: červená lišta a tlačítka -->
+        <item name="colorPrimary">@color/christmas_red</item>
+        <item name="colorSecondary">@color/christmas_green</item>
+        <!-- bílá šipka zpět v červené liště -->
+        <item name="drawerArrowStyle">@style/WhiteArrow</item>
+    </style>
+
+    <style name="Theme.MyApp014aChristmasApp" parent="Base.Theme.MyApp014aChristmasApp" />
+
+    <style name="WhiteArrow" parent="Widget.AppCompat.DrawerArrowToggle">
+        <item name="color">@color/white</item>
+    </style>
+</resources>

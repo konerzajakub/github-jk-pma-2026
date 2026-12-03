@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Vánoční kapr</string>
+
+    <string name="menu_title">Menu</string>
+    <string name="game_title">Šupinování</string>
+    <string name="result_title">Hotovo</string>
+    <string name="about_title">O aplikaci</string>
+
+    <string name="welcome">Veselé Vánoce!</string>
+    <string name="welcome_text">Prstem stáhni z kapra všechny šupiny. Když šupinu odtáhneš dost daleko, odletí.</string>
+    <string name="best_time">Nejlepší čas: %1$.1f s</string>
+    <string name="best_time_none">Nejlepší čas: zatím žádný</string>
+    <string name="carp_count">Odšupinatění kapři: %1$d</string>
+    <string name="btn_play">Hrát</string>
+    <string name="btn_about">O aplikaci</string>
+
+    <string name="scales_left">Zbývá šupin: %1$d</string>
+    <string name="carp_description">Kapr</string>
+    <string name="scale_description">Šupina</string>
+
+    <string name="result_text">Kapr je připravený na Štědrý večer!</string>
+    <string name="result_time">Tvůj čas: %1$.1f s</string>
+    <string name="new_record">Nový rekord!</string>
+    <string name="btn_again">Další kapr</string>
+    <string name="btn_menu">Zpět do menu</string>
+
+    <string name="about_text">Malá vánoční hra. Šupiny jsou na kaprovi rozmístěné náhodně, takže každá hra je jiná. Nejlepší čas a počet odšupinatěných kaprů se ukládají přes DataStore.</string>
+    <string name="image_source_title">Zdroj obrázku</string>
+    <string name="image_source">Kapr: „202201 Common carp“, autor DataBase Center for Life Science (DBCLS), Wikimedia Commons, licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Oříznuto a zmenšeno.\nhttps://commons.wikimedia.org/wiki/File:202201_Common_carp.svg</string>
+</resources>

@@ -1,0 +1,9 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.MyApp014aChristmasApp" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/christmas_red</item>
+        <item name="colorSecondary">@color/christmas_green</item>
+        <!-- bílá šipka zpět v červené liště -->
+        <item name="drawerArrowStyle">@style/WhiteArrow</item>
+    </style>
+</resources>
