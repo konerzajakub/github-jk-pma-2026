@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">ImageToApp</string>
+    <string name="image_description">Vybraný obrázek</string>
+    <string name="btn_take_image">Vybrat obrázek</string>
+    <string name="btn_rotate">Otočit</string>
+    <string name="btn_black_white">Černobílý</string>
+    <string name="btn_color">Barevný</string>
+    <string name="no_image">Nejdřív vyber obrázek</string>
+</resources>

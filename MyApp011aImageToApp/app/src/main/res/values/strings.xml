@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">ImageToApp</string>
+    <string name="image_description">Selected image</string>
+    <string name="btn_take_image">Choose image</string>
+    <string name="btn_rotate">Rotate</string>
+    <string name="btn_black_white">Black and white</string>
+    <string name="btn_color">Color</string>
+    <string name="no_image">Choose an image first</string>
+</resources>

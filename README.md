@@ -50,3 +50,9 @@
 - Úkol 010: sdílený seznam úkolů s cloudovou databází Firestore [MyApp010aSharedTaskList](MyApp010aSharedTaskList)
   - Přidání, odškrtnutí a smazání úkolu, seznam se mezi zařízeními synchronizuje v reálném čase
   - Soubor `google-services.json` v repozitáři není, pro spuštění je potřeba vlastní Firebase projekt
+
+## 9. cvičení (3. 12. 2026)
+
+- Úkol 011: načtení obrázku z galerie [MyApp011aImageToApp](MyApp011aImageToApp)
+  - Tlačítko otevře systémový výběr obrázku a vybraný obrázek se zobrazí
+  - Navíc: otočení obrázku o 90 stupňů a přepínání černobílého filtru
