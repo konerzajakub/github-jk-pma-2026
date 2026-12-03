@@ -56,3 +56,7 @@
 - Úkol 011: načtení obrázku z galerie [MyApp011aImageToApp](MyApp011aImageToApp)
   - Tlačítko otevře systémový výběr obrázku a vybraný obrázek se zobrazí
   - Navíc: otočení obrázku o 90 stupňů a přepínání černobílého filtru
+- Úkol 012: hra Uhádni číslo [MyApp012aRandomApp](MyApp012aRandomApp)
+  - Náhodné číslo 1 až 10, po tipu Toast Správně nebo Vedle s nápovědou větší/menší
+  - Po výhře se vygeneruje nové číslo a pokusy se vynulují
+  - Navíc: počet pokusů na obrazovce a tlačítko Nová hra

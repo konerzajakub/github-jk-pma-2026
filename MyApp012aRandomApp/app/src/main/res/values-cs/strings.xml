@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Uhádni číslo</string>
+    <string name="title">Uhádni číslo v intervalu 1 až 10</string>
+    <string name="hint_guess">Tvůj tip</string>
+    <string name="btn_check">Zkontrolovat tip</string>
+    <string name="btn_new_game">Nová hra</string>
+    <string name="attempts">Počet pokusů: %1$d</string>
+    <string name="enter_number">Musíš zadat číslo!</string>
+    <string name="out_of_range">Zadej číslo od 1 do 10!</string>
+    <string name="correct">Správně :-) Počet pokusů: %1$d</string>
+    <string name="go_higher">Vedle! Zkus větší číslo.</string>
+    <string name="go_lower">Vedle! Zkus menší číslo.</string>
+    <string name="new_number">Vygenerováno nové číslo</string>
+</resources>
