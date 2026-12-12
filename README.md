@@ -76,6 +76,10 @@
   - Otevření webu až po potvrzení v dialogu, výběr kontaktu ze seznamu otevře číselník s číslem
   - Sdílení napsaného textu, při prázdném poli se ukáže upozornění s tlačítkem OK
   - Navíc: tlačítko pro zobrazení místa na mapě a pro e-mail s vyplněným předmětem
+- Úkol 016: generátor programátorských vtipů z REST API [MyApp016aRestApi](MyApp016aRestApi)
+  - Vtip se stahuje z JokeAPI přes Retrofit a Gson v korutině na pozadí, během stahování se točí kolečko
+  - Bez internetu se ukáže chybová hláška místo vtipu
+  - Navíc: tlačítko pro sdílení vtipu a seznam pěti posledních vtipů
 
 ## Semestrální projekt
 

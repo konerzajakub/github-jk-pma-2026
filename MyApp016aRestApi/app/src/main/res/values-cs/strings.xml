@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Programátorské vtipy</string>
+    <string name="title">Programátorské vtipy</string>
+    <string name="click_to_load">Klikni na tlačítko pro načtení vtipu…</string>
+    <string name="btn_load">Načíst nový vtip</string>
+    <string name="btn_share">Sdílet vtip</string>
+    <string name="share_chooser">Sdílet vtip přes:</string>
+    <string name="history_title">Poslední vtipy</string>
+    <string name="history_empty">Zatím žádné vtipy.</string>
+    <string name="server_error">Server vrátil chybu.</string>
+    <string name="load_error">Nepodařilo se načíst data.</string>
+    <string name="check_internet">Zkontroluj připojení k internetu.</string>
+    <string name="error_toast">Chyba: %1$s</string>
+</resources>
