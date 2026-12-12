@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Quick Actions</string>
+    <string name="title">Quick actions</string>
+    <string name="btn_open_web">Open website (with confirmation)</string>
+    <string name="btn_dial">Dial a number (choose from list)</string>
+    <string name="hint_message">Write a message to share…</string>
+    <string name="btn_share">Share text</string>
+    <string name="btn_map">Show on map</string>
+    <string name="btn_email">Send e-mail</string>
+
+    <string name="web_title">Open browser?</string>
+    <string name="web_message">Do you really want to leave the app and go to the Android Developers website?</string>
+    <string name="yes">Yes</string>
+    <string name="cancel">Cancel</string>
+
+    <string name="dial_title">Who do you want to call?</string>
+    <string name="contact_emergency">Emergency line (112)</string>
+    <string name="contact_info">Information (1188)</string>
+    <string name="contact_test">Test number</string>
+    <string name="close">Close</string>
+
+    <string name="empty_title">Empty message</string>
+    <string name="empty_message">Write some text you want to share first.</string>
+    <string name="ok">OK</string>
+    <string name="share_chooser">Share message via:</string>
+
+    <string name="map_query">Prague</string>
+    <string name="email_subject">Message from my Android app</string>
+    <string name="no_app">No app on this device can do that.</string>
+</resources>

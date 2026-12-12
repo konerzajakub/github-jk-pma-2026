@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Rychlé akce</string>
+    <string name="title">Rychlé akce</string>
+    <string name="btn_open_web">Otevřít web (s potvrzením)</string>
+    <string name="btn_dial">Vytočit číslo (výběr ze seznamu)</string>
+    <string name="hint_message">Napiš zprávu ke sdílení…</string>
+    <string name="btn_share">Sdílet text</string>
+    <string name="btn_map">Zobrazit na mapě</string>
+    <string name="btn_email">Poslat e-mail</string>
+
+    <string name="web_title">Otevřít prohlížeč?</string>
+    <string name="web_message">Opravdu chcete opustit aplikaci a přejít na web Android Developers?</string>
+    <string name="yes">Ano</string>
+    <string name="cancel">Zrušit</string>
+
+    <string name="dial_title">Komu chceš zavolat?</string>
+    <string name="contact_emergency">Tísňová linka (112)</string>
+    <string name="contact_info">Informace (1188)</string>
+    <string name="contact_test">Testovací číslo</string>
+    <string name="close">Zavřít</string>
+
+    <string name="empty_title">Prázdná zpráva</string>
+    <string name="empty_message">Nejdřív napiš nějaký text, který chceš sdílet.</string>
+    <string name="ok">OK</string>
+    <string name="share_chooser">Sdílet zprávu přes:</string>
+
+    <string name="map_query">Praha</string>
+    <string name="email_subject">Zpráva z mé Android aplikace</string>
+    <string name="no_app">Na zařízení není aplikace, která by to uměla.</string>
+</resources>

@@ -70,6 +70,13 @@
   - Šupiny jsou na kaprovi rozmístěné náhodně, každá hra je jiná, je to i vlastní aplikace s náhodností k úkolu 012
   - Menu, hra, výsledek a O aplikaci přes Navigation Component, nejlepší čas a počet kaprů se ukládají v DataStore
 
+## 10. cvičení (10. 12. 2026)
+
+- Úkol 015: rychlé akce s implicitními intenty a dialogy [MyApp015aIntentsDialog](MyApp015aIntentsDialog)
+  - Otevření webu až po potvrzení v dialogu, výběr kontaktu ze seznamu otevře číselník s číslem
+  - Sdílení napsaného textu, při prázdném poli se ukáže upozornění s tlačítkem OK
+  - Navíc: tlačítko pro zobrazení místa na mapě a pro e-mail s vyplněným předmětem
+
 ## Semestrální projekt
 
 - [PokeWander](PokeWander): hra, ve které se hráč toulá, chytá Pokémony a sbírá Pokébally
