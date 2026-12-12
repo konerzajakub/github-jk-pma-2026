@@ -48,11 +48,19 @@
                     android:textStyle="bold" />
 
                 <LinearLayout
-                    android:id="@+id/containerTypes"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:orientation="horizontal" />
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/textType1"
+                        style="@style/TypeChip" />
+
+                    <TextView
+                        android:id="@+id/textType2"
+                        style="@style/TypeChip" />
+                </LinearLayout>
 
                 <TextView
                     android:id="@+id/textChance"
