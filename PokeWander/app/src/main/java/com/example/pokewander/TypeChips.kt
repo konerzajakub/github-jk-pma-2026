@@ -1,13 +1,11 @@
 package com.example.pokewander
 
+import android.content.res.ColorStateList
 import android.graphics.Color
-import android.graphics.Typeface
-import android.util.TypedValue
-import android.view.ViewGroup
-import android.widget.LinearLayout
+import android.view.View
 import android.widget.TextView
 
-/** Fills a horizontal LinearLayout with coloured chips for Pokémon types ("grass, poison"). */
+// Colours and Czech names of Pokémon types, shown as two coloured labels ("chips")
 object TypeChips {
 
     private val colors = mapOf(
@@ -34,32 +32,46 @@ object TypeChips {
         "sea" to "Moře", "urban" to "Město", "waters-edge" to "Pobřeží"
     )
 
-    fun habitatName(habitat: String?): String? = habitat?.let { habitats[it] ?: it }
+    fun habitatName(habitat: String): String {
+        return habitats[habitat] ?: habitat
+    }
 
-    /** Colour of the first type, used as the detail screen background. */
-    fun primaryColor(types: String): Int =
-        Color.parseColor(colors[types.substringBefore(",").trim()] ?: "#888888")
+    fun typeColor(type: String): Int {
+        return Color.parseColor(colors[type] ?: "#888888")
+    }
 
-    /** [onColor]: white chips with coloured text, for a background that already has the type colour. */
-    fun fill(container: LinearLayout, types: String, onColor: Boolean = false) {
-        container.removeAllViews()
-        val density = container.resources.displayMetrics.density
-        types.split(", ").filter { it.isNotBlank() }.forEach { type ->
-            val chip = TextView(container.context).apply {
-                text = (czechNames[type] ?: type).uppercase()
-                val typeColor = Color.parseColor(colors[type] ?: "#888888")
-                setTextColor(if (onColor) typeColor else Color.WHITE)
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
-                letterSpacing = 0.05f
-                setTypeface(typeface, Typeface.BOLD)
-                setBackgroundResource(R.drawable.bg_type_chip)
-                background.mutate().setTint(if (onColor) Color.WHITE else typeColor)
-                setPadding((10 * density).toInt(), (3 * density).toInt(), (10 * density).toInt(), (3 * density).toInt())
-            }
-            val params = LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
-            ).apply { marginEnd = (6 * density).toInt() }
-            container.addView(chip, params)
+    // Colour of the first type, used as the background of the detail screen
+    fun primaryColor(types: String): Int {
+        val first = types.split(", ")[0]
+        return typeColor(first)
+    }
+
+    // A Pokémon has one or two types ("grass, poison"), so every layout has two chips.
+    // onColor = white chip with coloured text, for the detail screen that is already coloured.
+    fun show(chip1: TextView, chip2: TextView, types: String, onColor: Boolean) {
+        val names = types.split(", ")
+        showChip(chip1, names[0], onColor)
+        if (names.size > 1) {
+            showChip(chip2, names[1], onColor)
+        } else {
+            chip2.visibility = View.GONE
         }
+    }
+
+    fun hide(chip1: TextView, chip2: TextView) {
+        chip1.visibility = View.GONE
+        chip2.visibility = View.GONE
+    }
+
+    private fun showChip(chip: TextView, type: String, onColor: Boolean) {
+        chip.text = (czechNames[type] ?: type).uppercase()
+        if (onColor) {
+            chip.setTextColor(typeColor(type))
+            chip.backgroundTintList = ColorStateList.valueOf(Color.WHITE)
+        } else {
+            chip.setTextColor(Color.WHITE)
+            chip.backgroundTintList = ColorStateList.valueOf(typeColor(type))
+        }
+        chip.visibility = View.VISIBLE
     }
 }

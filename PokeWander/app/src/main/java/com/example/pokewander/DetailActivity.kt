@@ -2,14 +2,9 @@ package com.example.pokewander
 
 import android.content.res.ColorStateList
 import android.graphics.Color
-import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
-import android.widget.EditText
-import android.widget.FrameLayout
-import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.SystemBarStyle
@@ -20,77 +15,73 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import com.example.pokewander.data.CaughtWithSpecies
-import com.example.pokewander.data.Species
+import com.example.pokewander.data.PokemonRepository
 import com.example.pokewander.data.SpeciesInfo
-import com.google.android.material.button.MaterialButton
+import com.example.pokewander.databinding.ActivityDetailBinding
+import com.example.pokewander.databinding.DialogRenameBinding
 import com.google.android.material.progressindicator.LinearProgressIndicator
 import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
-/** Everything about one caught Pokémon, plus rename and release. */
+// Everything about one caught Pokémon, plus rename and release
 class DetailActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityDetailBinding
+    private lateinit var repository: PokemonRepository
 
     private var current: CaughtWithSpecies? = null
     private var infoLoaded = false
     private var player: MediaPlayer? = null
 
-    private lateinit var topSection: View
-    private lateinit var statusScrim: View
-    private lateinit var imageArtwork: PixelImageView
-    private lateinit var textName: TextView
-    private lateinit var textSubtitle: TextView
-    private lateinit var containerTypes: LinearLayout
-    private lateinit var textGenus: TextView
-    private lateinit var textDescription: TextView
-    private lateinit var containerInfo: LinearLayout
-    private lateinit var containerStats: LinearLayout
-    private lateinit var textAbilities: TextView
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // dark = white icons in the status bar, the top of the screen is coloured
         enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT))
-        setContentView(R.layout.activity_detail)
 
-        topSection = findViewById(R.id.topSection)
-        val topPadding = topSection.paddingTop
-        val buttons = findViewById<View>(R.id.containerButtons)
-        val bottomPadding = buttons.paddingBottom
-        statusScrim = findViewById(R.id.statusScrim)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { _, insets ->
+        binding = ActivityDetailBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        // The bottom padding goes to the scroll view, so the buttons can scroll above the navigation bar
+        ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            statusScrim.layoutParams.height = systemBars.top
-            statusScrim.requestLayout()
-            topSection.setPadding(0, topPadding + systemBars.top, 0, topSection.paddingBottom)
-            buttons.setPadding(buttons.paddingLeft, buttons.paddingTop, buttons.paddingRight, bottomPadding + systemBars.bottom)
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0)
+            binding.scrollDetail.setPadding(0, 0, 0, systemBars.bottom)
             insets
         }
 
-        imageArtwork = findViewById(R.id.imageArtwork)
-        textName = findViewById(R.id.textName)
-        textSubtitle = findViewById(R.id.textSubtitle)
-        containerTypes = findViewById(R.id.containerTypes)
-        textGenus = findViewById(R.id.textGenus)
-        textDescription = findViewById(R.id.textDescription)
-        containerInfo = findViewById(R.id.containerInfo)
-        containerStats = findViewById(R.id.containerStats)
-        textAbilities = findViewById(R.id.textAbilities)
+        repository = PokemonRepository(this)
 
-        findViewById<View>(R.id.btnBack).setOnClickListener { finish() }
-        findViewById<View>(R.id.btnCry).setOnClickListener { playCry() }
-        findViewById<View>(R.id.btnRename).setOnClickListener { current?.let(::showRename) }
-        findViewById<View>(R.id.btnRelease).setOnClickListener { current?.let(::showRelease) }
+        binding.btnBack.setOnClickListener { finish() }
+        binding.btnCry.setOnClickListener { playCry() }
+        binding.btnRename.setOnClickListener {
+            val item = current
+            if (item != null) {
+                showRename(item)
+            }
+        }
+        binding.btnRelease.setOnClickListener {
+            val item = current
+            if (item != null) {
+                showRelease(item)
+            }
+        }
 
-        val caughtId = intent.getLongExtra(EXTRA_CAUGHT_ID, 0)
+        // Flow from Room: after renaming the screen shows the new name by itself,
+        // after releasing the item is null and the screen closes
+        val caughtId = intent.getLongExtra("caught_id", 0)
         lifecycleScope.launch {
-            repository.observeCaught(caughtId).collect { item ->
+            repository.getCaught(caughtId).collect { item ->
                 if (item == null) {
                     finish()
-                    return@collect
-                }
-                current = item
-                showCaught(item)
-                if (!infoLoaded) {
-                    infoLoaded = true
-                    loadInfo(item)
+                } else {
+                    current = item
+                    showCaught(item)
+                    if (!infoLoaded) {
+                        infoLoaded = true
+                        loadInfo(item)
+                    }
                 }
             }
         }
@@ -99,106 +90,117 @@ class DetailActivity : AppCompatActivity() {
     private fun showCaught(item: CaughtWithSpecies) {
         val species = item.species
         val color = TypeChips.primaryColor(species.types)
-        topSection.setBackgroundColor(color)
-        statusScrim.setBackgroundColor(color)
-        findViewById<MaterialButton>(R.id.btnRelease).backgroundTintList = ColorStateList.valueOf(color)
+        binding.main.setBackgroundColor(color)
+        binding.topSection.setBackgroundColor(color)
+        binding.btnRelease.backgroundTintList = ColorStateList.valueOf(color)
 
-        imageArtwork.loadArtwork(species.artworkUrl ?: species.spriteUrl)
-        textName.text = item.displayName
-        textSubtitle.text = getString(R.string.pokedex_number, species.id) + " · " + species.name
-        TypeChips.fill(containerTypes, species.types, onColor = true)
-        textAbilities.text = species.abilities.replace("(hidden)", getString(R.string.ability_hidden))
+        binding.imageArtwork.loadArtwork(species.artworkUrl ?: species.spriteUrl)
+        binding.textName.text = item.displayName()
+        binding.textSubtitle.text = getString(R.string.pokedex_number, species.id) + " · " + species.name
+        TypeChips.show(binding.textType1, binding.textType2, species.types, true)
+        binding.textAbilities.text = species.abilities.replace("(hidden)", getString(R.string.ability_hidden))
 
-        containerStats.removeViews(1, containerStats.childCount - 1)
-        addStat(R.string.stat_hp, species.hp, color)
-        addStat(R.string.stat_attack, species.attack, color)
-        addStat(R.string.stat_defense, species.defense, color)
-        addStat(R.string.stat_sp_attack, species.specialAttack, color)
-        addStat(R.string.stat_sp_defense, species.specialDefense, color)
-        addStat(R.string.stat_speed, species.speed, color)
+        showStat(binding.textHp, binding.progressHp, species.hp, color)
+        showStat(binding.textAttack, binding.progressAttack, species.attack, color)
+        showStat(binding.textDefense, binding.progressDefense, species.defense, color)
+        showStat(binding.textSpAttack, binding.progressSpAttack, species.specialAttack, color)
+        showStat(binding.textSpDefense, binding.progressSpDefense, species.specialDefense, color)
+        showStat(binding.textSpeed, binding.progressSpeed, species.speed, color)
+
+        binding.textHeight.text = getString(R.string.value_height, String.format("%.1f", species.height / 10.0))
+        binding.textWeight.text = getString(R.string.value_weight, String.format("%.1f", species.weight / 10.0))
+        if (species.baseExperience != null) {
+            binding.textBaseExp.text = species.baseExperience.toString()
+        } else {
+            binding.textBaseExp.text = getString(R.string.unknown)
+        }
+        binding.textCaughtAt.text = SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.getDefault())
+            .format(Date(item.caught.caughtAt))
     }
 
+    private fun showStat(text: TextView, bar: LinearProgressIndicator, value: Int, color: Int) {
+        text.text = value.toString()
+        bar.setIndicatorColor(color)
+        bar.progress = value
+    }
+
+    // Description and other details are downloaded only when the detail is opened
     private suspend fun loadInfo(item: CaughtWithSpecies) {
-        val info = try {
-            repository.getSpeciesInfo(item.species.id)
+        var info: SpeciesInfo? = null
+        try {
+            info = repository.getSpeciesInfo(item.species.id)
         } catch (e: Exception) {
-            null
+            // no internet, the rows stay hidden
         }
-        showInfo(item, info)
-    }
 
-    private fun showInfo(item: CaughtWithSpecies, info: SpeciesInfo?) {
-        val species: Species = item.species
-        textGenus.text = info?.genus.orEmpty()
-        textGenus.visibility = if (info?.genus == null) View.GONE else View.VISIBLE
-        textDescription.text = info?.description ?: getString(R.string.detail_offline)
-
-        containerInfo.removeViews(1, containerInfo.childCount - 1)
-        addInfo(R.string.detail_height, getString(R.string.value_height, Formats.decimal(species.height / 10.0)))
-        addInfo(R.string.detail_weight, getString(R.string.value_weight, Formats.decimal(species.weight / 10.0)))
-        if (info != null) {
-            addInfo(R.string.detail_habitat, TypeChips.habitatName(info.habitat) ?: getString(R.string.unknown))
-            addInfo(R.string.detail_generation, info.generation)
-            addInfo(R.string.detail_capture_rate, getString(R.string.value_capture_rate, info.captureRate))
-            if (info.isLegendary) addInfo(R.string.detail_legendary, "✓")
-            if (info.isMythical) addInfo(R.string.detail_mythical, "✓")
+        if (info == null) {
+            binding.textGenus.visibility = View.GONE
+            binding.textDescription.text = getString(R.string.detail_offline)
+            return
         }
-        addInfo(R.string.detail_base_exp, species.baseExperience?.toString() ?: getString(R.string.unknown))
-        addInfo(
-            R.string.detail_caught_at,
-            Formats.dateTime(item.caught.caughtAt)
-        )
-    }
 
-    private fun addInfo(label: Int, value: String) {
-        val row = LayoutInflater.from(this).inflate(R.layout.item_info_row, containerInfo, false)
-        row.findViewById<TextView>(R.id.textLabel).setText(label)
-        row.findViewById<TextView>(R.id.textValue).text = value
-        containerInfo.addView(row)
-    }
-
-    private fun addStat(label: Int, value: Int, color: Int) {
-        val row = LayoutInflater.from(this).inflate(R.layout.item_stat, containerStats, false)
-        row.findViewById<TextView>(R.id.textLabel).setText(label)
-        row.findViewById<TextView>(R.id.textValue).text = value.toString()
-        row.findViewById<LinearProgressIndicator>(R.id.progressStat).apply {
-            setIndicatorColor(color)
-            progress = value.coerceAtMost(max)
+        if (info.genus != null) {
+            binding.textGenus.text = info.genus
+            binding.textGenus.visibility = View.VISIBLE
+        } else {
+            binding.textGenus.visibility = View.GONE
         }
-        containerStats.addView(row)
+        if (info.description != null) {
+            binding.textDescription.text = info.description
+        } else {
+            binding.textDescription.text = getString(R.string.detail_offline)
+        }
+
+        if (info.habitat != null) {
+            binding.textHabitat.text = TypeChips.habitatName(info.habitat)
+        } else {
+            binding.textHabitat.text = getString(R.string.unknown)
+        }
+        binding.textGeneration.text = info.generation
+        binding.textCaptureRate.text = getString(R.string.value_capture_rate, info.captureRate)
+
+        binding.rowHabitat.visibility = View.VISIBLE
+        binding.rowGeneration.visibility = View.VISIBLE
+        binding.rowCaptureRate.visibility = View.VISIBLE
+        if (info.isLegendary) {
+            binding.rowLegendary.visibility = View.VISIBLE
+        }
+        if (info.isMythical) {
+            binding.rowMythical.visibility = View.VISIBLE
+        }
     }
 
     private fun playCry() {
-        val url = current?.species?.cryUrl ?: return
-        player?.release()
-        player = MediaPlayer().apply {
-            setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_GAME).build())
-            setDataSource(url)
-            setOnPreparedListener { it.start() }
-            setOnErrorListener { _, _, _ ->
-                Toast.makeText(this@DetailActivity, R.string.no_connection, Toast.LENGTH_SHORT).show()
-                true
-            }
-            prepareAsync()
+        val item = current
+        if (item == null || item.species.cryUrl == null) {
+            return
         }
+        player?.release()
+
+        // The sound is streamed from the internet, it plays when it is ready
+        val newPlayer = MediaPlayer()
+        newPlayer.setDataSource(item.species.cryUrl)
+        newPlayer.setOnPreparedListener { newPlayer.start() }
+        newPlayer.setOnErrorListener { _, _, _ ->
+            Toast.makeText(this, R.string.no_connection, Toast.LENGTH_SHORT).show()
+            true
+        }
+        newPlayer.prepareAsync()
+        player = newPlayer
     }
 
     private fun showRename(item: CaughtWithSpecies) {
-        val input = EditText(this).apply {
-            hint = getString(R.string.rename_hint)
-            setText(item.caught.nickname.orEmpty())
-            setSingleLine()
-        }
-        val container = FrameLayout(this).apply {
-            val padding = (20 * resources.displayMetrics.density).toInt()
-            setPadding(padding, 0, padding, 0)
-            addView(input)
-        }
+        val dialogBinding = DialogRenameBinding.inflate(layoutInflater)
+        dialogBinding.editNickname.setText(item.caught.nickname ?: "")
+
         AlertDialog.Builder(this)
             .setTitle(R.string.action_rename)
-            .setView(container)
+            .setView(dialogBinding.root)
             .setPositiveButton(R.string.save) { _, _ ->
-                lifecycleScope.launch { repository.rename(item.caught, input.text.toString()) }
+                val nickname = dialogBinding.editNickname.text.toString()
+                lifecycleScope.launch {
+                    repository.rename(item.caught, nickname)
+                }
             }
             .setNegativeButton(R.string.cancel, null)
             .show()
@@ -206,11 +208,15 @@ class DetailActivity : AppCompatActivity() {
 
     private fun showRelease(item: CaughtWithSpecies) {
         AlertDialog.Builder(this)
-            .setMessage(getString(R.string.release_confirm, item.displayName))
+            .setMessage(getString(R.string.release_confirm, item.displayName()))
             .setPositiveButton(R.string.action_release) { _, _ ->
                 lifecycleScope.launch {
                     repository.release(item.caught)
-                    Toast.makeText(this@DetailActivity, getString(R.string.released, item.displayName), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        this@DetailActivity,
+                        getString(R.string.released, item.displayName()),
+                        Toast.LENGTH_SHORT
+                    ).show()
                 }
             }
             .setNegativeButton(R.string.cancel, null)
@@ -221,9 +227,5 @@ class DetailActivity : AppCompatActivity() {
         player?.release()
         player = null
         super.onDestroy()
-    }
-
-    companion object {
-        const val EXTRA_CAUGHT_ID = "caught_id"
     }
 }

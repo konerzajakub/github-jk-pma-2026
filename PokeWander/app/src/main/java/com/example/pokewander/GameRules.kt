@@ -13,5 +13,4 @@ object GameRules {
 
     const val CATCH_BASE_CHANCE = 0.40
     const val CATCH_CHANCE_STEP = 0.05
-    const val THROW_DURATION_MS = 1_500L
 }

@@ -8,7 +8,6 @@
     <string name="tab_info">Info</string>
 
     <!-- wander -->
-    <string name="pokeball_count_short">%1$d</string>
     <string name="wandering">Touláš se…</string>
     <string name="wild_pokemon_appeared">Objevil se divoký %1$s!</string>
     <string name="pokeball_found">Narazil jsi na Pokéball!</string>
@@ -16,12 +15,7 @@
     <string name="action_pick_up">Sebrat</string>
     <string name="pokemon_fled">%1$s utekl.</string>
     <string name="pokeball_gone">Pokébally se odkutálely.</string>
-    <!-- Czech plural forms, chosen in Formats.pokeballs() -->
-    <string name="pokeballs_one">%1$d Pokéball</string>
-    <string name="pokeballs_few">%1$d Pokébally</string>
-    <string name="pokeballs_many">%1$d Pokéballu</string>
-    <string name="pokeballs_other">%1$d Pokéballů</string>
-    <string name="pokeballs_picked_up">+%1$s</string>
+    <string name="pokeballs_picked_up">+%1$d Pokébally</string>
     <string name="no_pokeballs">Nemáš žádné Pokébally.</string>
     <string name="inventory_full">Máš plno (%1$d). Nejdřív nějakého Pokémona propusť.</string>
     <string name="no_connection">Nepodařilo se spojit s PokéAPI.</string>
@@ -70,6 +64,7 @@
     <string name="value_weight">%1$s kg</string>
     <string name="value_capture_rate">%1$d / 255</string>
     <string name="unknown">neznámé</string>
+    <string name="check_mark">✓</string>
     <string name="ability_hidden">(skrytá)</string>
     <string name="stat_hp">Životy</string>
     <string name="stat_attack">Útok</string>
@@ -93,6 +88,7 @@
     <string name="info_school">Škola</string>
     <string name="info_school_value">EF TUL, ZS 2026/27</string>
     <string name="info_version">Verze</string>
+    <string name="info_version_value">1.0</string>
 
     <string name="info_stack_title">Technologie</string>
     <string name="info_stack_text">• Kotlin, Android (minSdk 24)\n• XML layouty, Material Components\n• Room (SQLite) – lokální databáze\n• Retrofit + Gson – volání REST API\n• Coil – načítání obrázků\n• Kotlin Coroutines a Flow</string>
