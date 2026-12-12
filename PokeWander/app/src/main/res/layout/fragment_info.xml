@@ -45,11 +45,55 @@
                         android:textColor="@color/text_primary"
                         android:textSize="15sp" />
                     <LinearLayout
-                        android:id="@+id/containerAbout"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:orientation="vertical" />
+                        android:orientation="vertical">
+
+                        <LinearLayout style="@style/InfoRow">
+
+                            <TextView
+                                style="@style/InfoLabel"
+                                android:text="@string/info_author" />
+
+                            <TextView
+                                style="@style/InfoValue"
+                                android:text="@string/info_author_value" />
+                        </LinearLayout>
+
+                        <LinearLayout style="@style/InfoRow">
+
+                            <TextView
+                                style="@style/InfoLabel"
+                                android:text="@string/info_course" />
+
+                            <TextView
+                                style="@style/InfoValue"
+                                android:text="@string/info_course_value" />
+                        </LinearLayout>
+
+                        <LinearLayout style="@style/InfoRow">
+
+                            <TextView
+                                style="@style/InfoLabel"
+                                android:text="@string/info_school" />
+
+                            <TextView
+                                style="@style/InfoValue"
+                                android:text="@string/info_school_value" />
+                        </LinearLayout>
+
+                        <LinearLayout style="@style/InfoRow">
+
+                            <TextView
+                                style="@style/InfoLabel"
+                                android:text="@string/info_version" />
+
+                            <TextView
+                                style="@style/InfoValue"
+                                android:text="@string/info_version_value" />
+                        </LinearLayout>
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -107,12 +151,95 @@
                         android:textColor="@color/text_primary"
                         android:textSize="15sp" />
                     <TableLayout
-                        android:id="@+id/tableCrud"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
                         android:shrinkColumns="1"
-                        android:stretchColumns="1" />
+                        android:stretchColumns="1">
+
+                        <TableRow android:background="@color/poke_red_light">
+
+                            <TextView
+                                style="@style/TableCellBold"
+                                android:text="@string/info_crud_op" />
+
+                            <TextView
+                                style="@style/TableCellBold"
+                                android:text="@string/info_crud_where" />
+                        </TableRow>
+
+                        <TableRow>
+
+                            <TextView
+                                style="@style/TableCellBold"
+                                android:text="Create" />
+
+                            <LinearLayout android:orientation="vertical">
+
+                                <TextView
+                                    style="@style/TableCell"
+                                    android:text="@string/info_crud_create_where" />
+
+                                <TextView
+                                    style="@style/TableCellTables"
+                                    android:text="@string/info_crud_create_table" />
+                            </LinearLayout>
+                        </TableRow>
+
+                        <TableRow>
+
+                            <TextView
+                                style="@style/TableCellBold"
+                                android:text="Read" />
+
+                            <LinearLayout android:orientation="vertical">
+
+                                <TextView
+                                    style="@style/TableCell"
+                                    android:text="@string/info_crud_read_where" />
+
+                                <TextView
+                                    style="@style/TableCellTables"
+                                    android:text="@string/info_crud_read_table" />
+                            </LinearLayout>
+                        </TableRow>
+
+                        <TableRow>
+
+                            <TextView
+                                style="@style/TableCellBold"
+                                android:text="Update" />
+
+                            <LinearLayout android:orientation="vertical">
+
+                                <TextView
+                                    style="@style/TableCell"
+                                    android:text="@string/info_crud_update_where" />
+
+                                <TextView
+                                    style="@style/TableCellTables"
+                                    android:text="@string/info_crud_update_table" />
+                            </LinearLayout>
+                        </TableRow>
+
+                        <TableRow>
+
+                            <TextView
+                                style="@style/TableCellBold"
+                                android:text="Delete" />
+
+                            <LinearLayout android:orientation="vertical">
+
+                                <TextView
+                                    style="@style/TableCell"
+                                    android:text="@string/info_crud_delete_where" />
+
+                                <TextView
+                                    style="@style/TableCellTables"
+                                    android:text="@string/info_crud_delete_table" />
+                            </LinearLayout>
+                        </TableRow>
+                    </TableLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
