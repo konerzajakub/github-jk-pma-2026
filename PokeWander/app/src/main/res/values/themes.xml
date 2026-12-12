@@ -128,6 +128,8 @@
 
     <!-- cell of the CRUD table on the info screen -->
     <style name="TableCell">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
         <item name="android:padding">6dp</item>
         <item name="android:textColor">@color/text_primary</item>
         <item name="android:textSize">14sp</item>
@@ -138,6 +140,8 @@
     </style>
 
     <style name="TableCellTables">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
         <item name="android:paddingStart">6dp</item>
         <item name="android:paddingEnd">6dp</item>
         <item name="android:paddingBottom">6dp</item>
