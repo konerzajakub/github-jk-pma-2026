@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Clouds over the Wander field: 4 identical pieces, each 200 wide -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="800dp"
+    android:height="150dp"
+    android:viewportWidth="800"
+    android:viewportHeight="150">
+    <path
+        android:fillColor="#E6FFFFFF"
+        android:pathData="M10,55a45,15 0,1 0,90,0a45,15 0,1 0,-90,0ZM32,43a24,17 0,1 0,48,0a24,17 0,1 0,-48,0ZM120,106a30,10 0,1 0,60,0a30,10 0,1 0,-60,0ZM135,97a16.5,11 0,1 0,33,0a16.5,11 0,1 0,-33,0ZM210,55a45,15 0,1 0,90,0a45,15 0,1 0,-90,0ZM232,43a24,17 0,1 0,48,0a24,17 0,1 0,-48,0ZM320,106a30,10 0,1 0,60,0a30,10 0,1 0,-60,0ZM335,97a16.5,11 0,1 0,33,0a16.5,11 0,1 0,-33,0ZM410,55a45,15 0,1 0,90,0a45,15 0,1 0,-90,0ZM432,43a24,17 0,1 0,48,0a24,17 0,1 0,-48,0ZM520,106a30,10 0,1 0,60,0a30,10 0,1 0,-60,0ZM535,97a16.5,11 0,1 0,33,0a16.5,11 0,1 0,-33,0ZM610,55a45,15 0,1 0,90,0a45,15 0,1 0,-90,0ZM632,43a24,17 0,1 0,48,0a24,17 0,1 0,-48,0ZM720,106a30,10 0,1 0,60,0a30,10 0,1 0,-60,0ZM735,97a16.5,11 0,1 0,33,0a16.5,11 0,1 0,-33,0Z" />
+</vector>

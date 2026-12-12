@@ -1,256 +1,254 @@
 package com.example.pokewander
 
-import android.animation.ObjectAnimator
 import android.content.Intent
-import android.graphics.Typeface
 import android.os.Bundle
-import android.os.SystemClock
-import android.view.Gravity
+import android.view.LayoutInflater
 import android.view.View
-import android.view.animation.AccelerateDecelerateInterpolator
-import android.view.animation.OvershootInterpolator
-import android.widget.Button
-import android.widget.FrameLayout
-import android.widget.LinearLayout
-import android.widget.TextView
+import android.view.ViewGroup
 import android.widget.Toast
-import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
-import coil3.imageLoader
-import coil3.request.ImageRequest
+import com.example.pokewander.data.PokemonRepository
 import com.example.pokewander.data.Species
-import com.google.android.material.progressindicator.LinearProgressIndicator
-import kotlinx.coroutines.CompletableDeferred
+import com.example.pokewander.databinding.FragmentWanderBinding
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.random.Random
 
-class WanderFragment : Fragment(R.layout.fragment_wander) {
+class WanderFragment : Fragment() {
 
-    private lateinit var header: Header
-    private lateinit var fieldView: FieldView
-    private lateinit var imageWalker: View
-    private var walkerAnimator: ObjectAnimator? = null
-    private lateinit var groupWandering: View
-    private lateinit var textWandering: TextView
-    private lateinit var cardEvent: View
-    private lateinit var imageEvent: PixelImageView
-    private lateinit var textStatus: TextView
-    private lateinit var containerTypes: LinearLayout
-    private lateinit var progressTime: LinearProgressIndicator
-    private lateinit var btnAction: Button
+    private var _binding: FragmentWanderBinding? = null
+    private val binding get() = _binding!!
+
+    private lateinit var repository: PokemonRepository
+
+    private val pokeballImageUrl =
+        "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png"
+
+    // The running wander loop, so it can be stopped
+    private var wanderJob: Job? = null
+
+    // Set to true by the button on the event card
+    private var clicked = false
+
+    // Which way the walker is tilting right now (+ right, - left)
+    private var tiltStep = 0.3f
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentWanderBinding.inflate(inflater, container, false)
+        return binding.root
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        header = Header(view.findViewById(R.id.header))
-        header.setTitle(getString(R.string.tab_wander))
-        fieldView = view.findViewById(R.id.fieldView)
-        imageWalker = view.findViewById(R.id.imageWalker)
-        groupWandering = view.findViewById(R.id.groupWandering)
-        textWandering = view.findViewById(R.id.textWandering)
-        cardEvent = view.findViewById(R.id.cardEvent)
-        imageEvent = view.findViewById(R.id.imageEvent)
-        textStatus = view.findViewById(R.id.textStatus)
-        containerTypes = view.findViewById(R.id.containerTypes)
-        progressTime = view.findViewById(R.id.progressTime)
-        btnAction = view.findViewById(R.id.btnAction)
+        super.onViewCreated(view, savedInstanceState)
+        binding.header.textHeaderTitle.text = getString(R.string.tab_wander)
+
+        repository = PokemonRepository(requireContext())
 
         viewLifecycleOwner.lifecycleScope.launch {
-            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                launch {
-                    repository.pokeballs.collect { count ->
-                        header.setPill(getString(R.string.pokeball_count_short, count ?: 0))
-                    }
-                }
-                launch { wanderLoop() }
+            repository.pokeballs.collect { count ->
+                binding.header.textHeaderPill.text = (count ?: 0).toString()
             }
         }
     }
 
-    /** Every 10–30 s a Pokémon (70 %) or a Pokéball (30 %) shows up for 10 s. */
+    // The tab is visible: start wandering
+    override fun onStart() {
+        super.onStart()
+        wanderJob = viewLifecycleOwner.lifecycleScope.launch {
+            wanderLoop()
+        }
+    }
+
+    // The tab is not visible (other screen, home button, screen off): stop wandering
+    override fun onStop() {
+        super.onStop()
+        wanderJob?.cancel()
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+
+    // Every 10–30 s a Pokémon (70 %) or Pokéballs (30 %) show up for 10 s
     private suspend fun wanderLoop() {
         while (true) {
             showWandering()
-            delay(Random.nextLong(GameRules.EVENT_MIN_DELAY_MS, GameRules.EVENT_MAX_DELAY_MS + 1))
+            walk(Random.nextLong(GameRules.EVENT_MIN_DELAY_MS, GameRules.EVENT_MAX_DELAY_MS + 1))
 
             if (Random.nextDouble() < GameRules.POKEMON_EVENT_CHANCE) {
-                val species = try {
-                    repository.getSpecies(Random.nextInt(1, GameRules.TOTAL_POKEMON + 1)).also {
-                        preloadImage(it.artworkUrl ?: it.spriteUrl)
-                    }
+                val id = Random.nextInt(1, GameRules.TOTAL_POKEMON + 1)
+                var species: Species? = null
+                try {
+                    species = repository.getSpecies(id)
                 } catch (e: Exception) {
                     showMessage(getString(R.string.no_connection))
-                    continue
                 }
-                if (!pokemonEncounter(species)) {
-                    showMessage(getString(R.string.pokemon_fled, species.name))
+                if (species != null) {
+                    val caught = pokemonEncounter(species)
+                    if (!caught) {
+                        showMessage(getString(R.string.pokemon_fled, species.name))
+                    }
                 }
             } else {
-                if (!pokeballDrop()) {
+                val pickedUp = pokeballDrop()
+                if (!pickedUp) {
                     showMessage(getString(R.string.pokeball_gone))
                 }
             }
         }
     }
 
-    /** Download the image before the card shows up, so it doesn't pop in late. */
-    private suspend fun preloadImage(url: String?) {
-        val context = requireContext()
-        context.imageLoader.execute(ImageRequest.Builder(context).data(url).build())
-    }
-
-    /** Returns true when the player went to catch it, false when it fled. */
+    // Returns true when the player went to catch it, false when it fled
     private suspend fun pokemonEncounter(species: Species): Boolean {
-        imageEvent.loadArtwork(species.artworkUrl ?: species.spriteUrl)
-        textStatus.text = getString(R.string.wild_pokemon_appeared, species.name)
-        TypeChips.fill(containerTypes, species.types)
-        btnAction.text = getString(R.string.action_catch)
+        binding.imageEvent.loadArtwork(species.artworkUrl ?: species.spriteUrl)
+        binding.textStatus.text = getString(R.string.wild_pokemon_appeared, species.name)
+        TypeChips.show(binding.textType1, binding.textType2, species.types, false)
+        binding.btnAction.text = getString(R.string.action_catch)
 
-        val action = CompletableDeferred<Unit>()
-        btnAction.setOnClickListener {
+        binding.btnAction.setOnClickListener {
             viewLifecycleOwner.lifecycleScope.launch {
-                when {
-                    repository.isInventoryFull() -> toast(getString(R.string.inventory_full, GameRules.INVENTORY_CAPACITY))
-                    (repository.pokeballs.first() ?: 0) == 0 -> toast(getString(R.string.no_pokeballs))
-                    // complete() is true only for the first tap, so a double tap opens one catch screen.
-                    action.complete(Unit) -> {
-                        startActivity(
-                            Intent(requireContext(), CatchActivity::class.java)
-                                .putExtra(CatchActivity.EXTRA_SPECIES_ID, species.id)
-                        )
-                    }
+                if (repository.isInventoryFull()) {
+                    toast(getString(R.string.inventory_full, GameRules.INVENTORY_CAPACITY))
+                } else if (repository.getPokeballs() == 0) {
+                    toast(getString(R.string.no_pokeballs))
+                } else if (!clicked) {
+                    // clicked also stops a double tap from opening two catch screens
+                    clicked = true
+                    val intent = Intent(requireContext(), CatchActivity::class.java)
+                    intent.putExtra("species_id", species.id)
+                    startActivity(intent)
                 }
             }
         }
-        return waitForAction(action)
+        return showEventCard()
     }
 
-    /** Returns true when the player picked it up. */
+    // Returns true when the player picked the Pokéballs up
     private suspend fun pokeballDrop(): Boolean {
-        imageEvent.loadSprite(POKEBALL_IMAGE_URL)
-        textStatus.text = getString(R.string.pokeball_found)
-        containerTypes.removeAllViews()
-        btnAction.text = getString(R.string.action_pick_up)
+        binding.imageEvent.loadSprite(pokeballImageUrl)
+        binding.textStatus.text = getString(R.string.pokeball_found)
+        TypeChips.hide(binding.textType1, binding.textType2)
+        binding.btnAction.text = getString(R.string.action_pick_up)
 
-        val action = CompletableDeferred<Unit>()
-        btnAction.setOnClickListener {
-            if (action.complete(Unit)) {
-                viewLifecycleOwner.lifecycleScope.launch { repository.pickUpPokeballs() }
-                showPickupBubble()
+        binding.btnAction.setOnClickListener {
+            if (!clicked) {
+                clicked = true
+                viewLifecycleOwner.lifecycleScope.launch {
+                    repository.pickUpPokeballs()
+                    showPickupBubble()
+                }
             }
         }
-        return waitForAction(action)
+        return showEventCard()
     }
 
-    /** Shows the event with a countdown bar; true if the player acted in time. */
-    private suspend fun waitForAction(action: CompletableDeferred<Unit>): Boolean {
-        setWalking(false)
-        groupWandering.visibility = View.INVISIBLE
-        cardEvent.visibility = View.VISIBLE
-        cardEvent.scaleX = 0.6f
-        cardEvent.scaleY = 0.6f
-        cardEvent.alpha = 0f
-        cardEvent.animate().scaleX(1f).scaleY(1f).alpha(1f)
-            .setDuration(350).setInterpolator(OvershootInterpolator()).start()
+    // Shows the card and counts down 10 s. True if the button was clicked in time.
+    private suspend fun showEventCard(): Boolean {
+        clicked = false
+        binding.groupWandering.visibility = View.INVISIBLE
+        binding.progressTime.progress = 100
+        popUpCard()
 
-        val start = SystemClock.elapsedRealtime()
-        val result = withTimeoutOrNull(GameRules.EVENT_DURATION_MS) {
-            launch {
-                while (true) {
-                    val elapsed = SystemClock.elapsedRealtime() - start
-                    progressTime.progress = (1000 - elapsed * 1000 / GameRules.EVENT_DURATION_MS).toInt()
-                    delay(50)
-                }
-            }.also { ticker ->
-                action.await()
-                ticker.cancel()
+        // 10 s in steps of 50 ms
+        val steps = GameRules.EVENT_DURATION_MS / 50
+        for (i in 0 until steps) {
+            if (clicked) {
+                return true
             }
+            binding.progressTime.progress = (100 - i * 100 / steps).toInt()
+            delay(50)
         }
-        btnAction.setOnClickListener(null)
-        return result != null
+        return clicked
+    }
+
+    // The card grows a bit over its size and back, like it jumped out
+    private suspend fun popUpCard() {
+        val card = binding.cardEvent
+        card.alpha = 0f
+        card.visibility = View.VISIBLE
+        val sizes = listOf(0.6f, 0.75f, 0.9f, 1.02f, 1.08f, 1.04f, 1f)
+        for (i in sizes.indices) {
+            card.scaleX = sizes[i]
+            card.scaleY = sizes[i]
+            card.alpha = (i + 1) / sizes.size.toFloat()
+            delay(40)
+        }
     }
 
     private fun showWandering() {
-        cardEvent.animate().cancel()
-        cardEvent.visibility = View.INVISIBLE
-        groupWandering.visibility = View.VISIBLE
-        textWandering.text = getString(R.string.wandering)
-        setWalking(true)
+        binding.btnAction.setOnClickListener(null)
+        binding.cardEvent.visibility = View.INVISIBLE
+        binding.groupWandering.visibility = View.VISIBLE
+        binding.textWandering.text = getString(R.string.wandering)
     }
 
-    /** Scrolling landscape and a walker tilting left and right while nothing is happening. */
-    private fun setWalking(walking: Boolean) {
-        fieldView.walking = walking
-        if (walking) {
-            if (walkerAnimator == null) {
-                walkerAnimator = ObjectAnimator.ofFloat(imageWalker, View.ROTATION, -6f, 6f).apply {
-                    duration = 1_200
-                    repeatCount = ObjectAnimator.INFINITE
-                    repeatMode = ObjectAnimator.REVERSE
-                    interpolator = AccelerateDecelerateInterpolator()
-                }
-            }
-            walkerAnimator?.start()
-        } else {
-            walkerAnimator?.cancel()
-            imageWalker.rotation = 0f
+    // Clouds and grass move, the walker tilts left and right; one step every 30 ms
+    private suspend fun walk(durationMs: Long) {
+        val steps = durationMs / 30
+        for (i in 0 until steps) {
+            moveBackground()
+            tiltWalker()
+            delay(30)
+        }
+        binding.imageWalker.rotation = 0f
+    }
+
+    // Each picture is made of 4 identical pieces. After moving by one piece
+    // it jumps back, which cannot be seen, so the field seems endless.
+    private fun moveBackground() {
+        val density = resources.displayMetrics.density
+
+        val grass = binding.imageGrass
+        grass.translationX -= 2 * density
+        if (grass.translationX < -grass.width / 4f) {
+            grass.translationX += grass.width / 4f
+        }
+
+        val clouds = binding.imageClouds
+        clouds.translationX -= 0.5f * density
+        if (clouds.translationX < -clouds.width / 4f) {
+            clouds.translationX += clouds.width / 4f
         }
     }
 
-    override fun onDestroyView() {
-        walkerAnimator?.cancel()
-        walkerAnimator = null
-        super.onDestroyView()
+    private fun tiltWalker() {
+        val walker = binding.imageWalker
+        walker.rotation += tiltStep
+        if (walker.rotation > 6f || walker.rotation < -6f) {
+            tiltStep = -tiltStep
+        }
     }
 
     private suspend fun showMessage(message: String) {
         showWandering()
-        setWalking(false)
-        textWandering.text = message
+        binding.textWandering.text = message
         delay(2_000)
     }
 
-    /** "+1 Pokéball" that floats up from the button and fades out. */
-    private fun showPickupBubble() {
-        val container = requireView().findViewById<FrameLayout>(R.id.fieldContainer)
+    // "+3 Pokébally" floats up and fades out
+    private suspend fun showPickupBubble() {
+        val bubble = binding.textBubble
         val density = resources.displayMetrics.density
-        val bubble = TextView(requireContext()).apply {
-            text = getString(
-                R.string.pokeballs_picked_up, Formats.pokeballs(context, GameRules.POKEBALLS_PER_DROP)
-            )
-            textSize = 20f
-            setTypeface(typeface, Typeface.BOLD)
-            setTextColor(ContextCompat.getColor(context, R.color.text_primary))
-            setBackgroundResource(R.drawable.bg_pill)
-            setPadding((14 * density).toInt(), (8 * density).toInt(), (14 * density).toInt(), (8 * density).toInt())
-            compoundDrawablePadding = (8 * density).toInt()
-            val icon = ContextCompat.getDrawable(context, R.drawable.ic_pokeball_color)
-            icon?.setBounds(0, 0, (24 * density).toInt(), (24 * density).toInt())
-            setCompoundDrawablesRelative(icon, null, null, null)
-            gravity = Gravity.CENTER_VERTICAL
-            elevation = 8 * density
+        bubble.text = getString(R.string.pokeballs_picked_up, GameRules.POKEBALLS_PER_DROP)
+        bubble.translationY = 0f
+        bubble.alpha = 1f
+        bubble.visibility = View.VISIBLE
+        delay(300)
+        for (i in 1..25) {
+            bubble.translationY = -6 * density * i
+            bubble.alpha = 1f - i / 25f
+            delay(40)
         }
-        container.addView(bubble, FrameLayout.LayoutParams(
-            FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER
-        ))
-        bubble.animate()
-            .translationY(-160 * density)
-            .alpha(0f)
-            .setStartDelay(300)
-            .setDuration(1_000)
-            .withEndAction { container.removeView(bubble) }
-            .start()
+        bubble.visibility = View.GONE
     }
 
-    private fun toast(message: String) =
+    private fun toast(message: String) {
         Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
-
-    companion object {
-        const val POKEBALL_IMAGE_URL =
-            "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/poke-ball.png"
     }
 }
