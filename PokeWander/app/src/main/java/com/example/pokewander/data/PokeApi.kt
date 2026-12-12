@@ -13,14 +13,15 @@ interface PokeApi {
 
     @GET("pokemon-species/{id}")
     suspend fun getPokemonSpecies(@Path("id") id: Int): SpeciesResponse
+}
 
-    companion object {
-        fun create(): PokeApi = Retrofit.Builder()
-            .baseUrl("https://pokeapi.co/api/v2/")
-            .addConverterFactory(GsonConverterFactory.create())
-            .build()
-            .create(PokeApi::class.java)
-    }
+// One Retrofit client for the whole app
+object PokeApiClient {
+    val api: PokeApi = Retrofit.Builder()
+        .baseUrl("https://pokeapi.co/api/v2/")
+        .addConverterFactory(GsonConverterFactory.create())
+        .build()
+        .create(PokeApi::class.java)
 }
 
 data class PokemonResponse(

@@ -1,11 +1,11 @@
 package com.example.pokewander.data
 
-import androidx.room.Embedded
-import androidx.room.Entity
-import androidx.room.ForeignKey
-import androidx.room.Index
-import androidx.room.PrimaryKey
-import androidx.room.Relation
+import androidx.room3.Embedded
+import androidx.room3.Entity
+import androidx.room3.ForeignKey
+import androidx.room3.Index
+import androidx.room3.PrimaryKey
+import androidx.room3.Relation
 
 @Entity(tableName = "species")
 data class Species(
@@ -65,8 +65,14 @@ data class Player(
 
 data class CaughtWithSpecies(
     @Embedded val caught: CaughtPokemon,
-    @Relation(parentColumn = "speciesId", entityColumn = "id")
+    @Relation(parentColumns = ["speciesId"], entityColumns = ["id"])
     val species: Species
 ) {
-    val displayName: String get() = caught.nickname ?: species.name
+    // Nickname if the player gave one, otherwise the species name
+    fun displayName(): String {
+        if (caught.nickname != null) {
+            return caught.nickname
+        }
+        return species.name
+    }
 }
