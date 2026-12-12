@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="poke_red">#FFE3350D</color>
+    <color name="poke_red_dark">#FFB02A0A</color>
+    <color name="poke_red_light">#FFFFDAD2</color>
+    <color name="poke_blue">#FF30A7D7</color>
+    <color name="background">#FFF3F1F0</color>
+    <color name="text_primary">#FF212121</color>
+    <color name="text_secondary">#FF6B6B6B</color>
+    <color name="sprite_circle">#FFEDEAE8</color>
+
+    <color name="sky_top">#FF8FD3F4</color>
+    <color name="grass_top">#FF9BD770</color>
+    <color name="grass_bottom">#FF5DA73C</color>
+</resources>

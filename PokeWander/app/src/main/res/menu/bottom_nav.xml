@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_wander"
+        android:icon="@drawable/ic_wander"
+        android:title="@string/tab_wander" />
+    <item
+        android:id="@+id/nav_caught"
+        android:icon="@drawable/ic_caught"
+        android:title="@string/tab_caught" />
+    <item
+        android:id="@+id/nav_pokedex"
+        android:icon="@drawable/ic_pokedex"
+        android:title="@string/tab_pokedex" />
+    <item
+        android:id="@+id/nav_info"
+        android:icon="@drawable/ic_info"
+        android:title="@string/tab_info" />
+</menu>

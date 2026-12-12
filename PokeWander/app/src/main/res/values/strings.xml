@@ -1,0 +1,118 @@
+<resources>
+    <string name="app_name">PokeWander</string>
+
+    <!-- tabs -->
+    <string name="tab_wander">Toulání</string>
+    <string name="tab_caught">Chycení</string>
+    <string name="tab_pokedex">Pokédex</string>
+    <string name="tab_info">Info</string>
+
+    <!-- wander -->
+    <string name="pokeball_count_short">%1$d</string>
+    <string name="wandering">Touláš se…</string>
+    <string name="wild_pokemon_appeared">Objevil se divoký %1$s!</string>
+    <string name="pokeball_found">Narazil jsi na Pokéball!</string>
+    <string name="action_catch">Chytit</string>
+    <string name="action_pick_up">Sebrat</string>
+    <string name="pokemon_fled">%1$s utekl.</string>
+    <string name="pokeball_gone">Pokébally se odkutálely.</string>
+    <!-- Czech plural forms, chosen in Formats.pokeballs() -->
+    <string name="pokeballs_one">%1$d Pokéball</string>
+    <string name="pokeballs_few">%1$d Pokébally</string>
+    <string name="pokeballs_many">%1$d Pokéballu</string>
+    <string name="pokeballs_other">%1$d Pokéballů</string>
+    <string name="pokeballs_picked_up">+%1$s</string>
+    <string name="no_pokeballs">Nemáš žádné Pokébally.</string>
+    <string name="inventory_full">Máš plno (%1$d). Nejdřív nějakého Pokémona propusť.</string>
+    <string name="no_connection">Nepodařilo se spojit s PokéAPI.</string>
+
+    <!-- catch -->
+    <string name="catch_chance">Šance na chycení: %1$d %%</string>
+    <string name="action_throw">Hodit Pokéball</string>
+    <string name="action_run">Utéct</string>
+    <string name="throwing">Házíš…</string>
+    <string name="broke_free">A jéje! %1$s se vysmekl!</string>
+    <string name="catch_success_title">Gratuluju!</string>
+    <string name="catch_success_message">%1$s je tvůj!</string>
+    <string name="ok">OK</string>
+
+    <!-- caught -->
+    <string name="caught_count">%1$d / %2$d</string>
+    <string name="caught_empty">Zatím žádní Pokémoni. Jdi se toulat!</string>
+    <string name="caught_species">#%1$03d · %2$s · chycen %3$s</string>
+    <string name="action_rename">Přejmenovat</string>
+    <string name="action_release">Propustit</string>
+    <string name="cancel">Zrušit</string>
+    <string name="save">Uložit</string>
+    <string name="rename_hint">Přezdívka (prázdné = původní jméno)</string>
+    <string name="release_confirm">Opravdu propustit Pokémona %1$s? Nejde to vrátit.</string>
+    <string name="released">%1$s byl propuštěn.</string>
+
+    <!-- detail -->
+    <string name="back">Zpět</string>
+    <string name="play_cry">Přehrát zvuk</string>
+    <string name="detail_about">O Pokémonovi</string>
+    <string name="detail_info">Údaje</string>
+    <string name="detail_stats">Základní statistiky</string>
+    <string name="detail_abilities">Schopnosti</string>
+    <string name="detail_height">Výška</string>
+    <string name="detail_weight">Váha</string>
+    <string name="detail_habitat">Prostředí</string>
+    <string name="detail_generation">Generace</string>
+    <string name="detail_capture_rate">Chytatelnost</string>
+    <string name="detail_base_exp">Základní zkušenosti</string>
+    <string name="detail_caught_at">Chycen</string>
+    <string name="detail_legendary">Legendární</string>
+    <string name="detail_mythical">Mýtický</string>
+    <string name="detail_loading">Načítám…</string>
+    <string name="detail_offline">Bez připojení nejde načíst popis.</string>
+    <string name="value_height">%1$s m</string>
+    <string name="value_weight">%1$s kg</string>
+    <string name="value_capture_rate">%1$d / 255</string>
+    <string name="unknown">neznámé</string>
+    <string name="ability_hidden">(skrytá)</string>
+    <string name="stat_hp">Životy</string>
+    <string name="stat_attack">Útok</string>
+    <string name="stat_defense">Obrana</string>
+    <string name="stat_sp_attack">Zvl. útok</string>
+    <string name="stat_sp_defense">Zvl. obrana</string>
+    <string name="stat_speed">Rychlost</string>
+
+    <!-- pokedex -->
+    <string name="pokedex_count">%1$d / %2$d</string>
+    <string name="pokedex_number">#%1$03d</string>
+    <string name="pokedex_unknown">\?\?\?</string>
+
+    <!-- info -->
+    <string name="info_about_title">O aplikaci</string>
+    <string name="info_about_text">PokeWander je hra na chytání Pokémonů.</string>
+    <string name="info_author">Autor</string>
+    <string name="info_author_value">Jakub Konerza</string>
+    <string name="info_course">Předmět</string>
+    <string name="info_course_value">Programování mobilních aplikací (KIN/PMA)</string>
+    <string name="info_school">Škola</string>
+    <string name="info_school_value">EF TUL, ZS 2026/27</string>
+    <string name="info_version">Verze</string>
+
+    <string name="info_stack_title">Technologie</string>
+    <string name="info_stack_text">• Kotlin, Android (minSdk 24)\n• XML layouty, Material Components\n• Room (SQLite) – lokální databáze\n• Retrofit + Gson – volání REST API\n• Coil – načítání obrázků\n• Kotlin Coroutines a Flow</string>
+
+    <string name="info_db_title">Databáze a CRUD</string>
+    <string name="info_db_text">Data se ukládají do SQLite databáze v telefonu přes knihovnu Room. Tabulky: species, species_info, caught_pokemon, player.</string>
+    <string name="info_crud_op">Operace</string>
+    <string name="info_crud_where">Kde v aplikaci (tabulky)</string>
+    <string name="info_crud_create_where">Chycení Pokémona; uložení dat z PokéAPI</string>
+    <string name="info_crud_create_table">caught_pokemon, species, species_info</string>
+    <string name="info_crud_read_where">Seznam chycených, detail, Pokédex, počet Pokéballů</string>
+    <string name="info_crud_read_table">caught_pokemon, species, player</string>
+    <string name="info_crud_update_where">Přejmenování; sebrání a hození Pokéballu; zápis do Pokédexu</string>
+    <string name="info_crud_update_table">caught_pokemon, player, species</string>
+    <string name="info_crud_delete_where">Propuštění Pokémona</string>
+    <string name="info_crud_delete_table">caught_pokemon</string>
+
+    <string name="info_api_title">PokéAPI</string>
+    <string name="info_api_text">Údaje o Pokémonech (jména, typy, statistiky, popisy) se stahují z veřejného REST API pokeapi.co a ukládají se do databáze, aby se nestahovaly znovu. Obrázky a zvuky jsou z repozitářů PokeAPI/sprites a PokeAPI/cries.</string>
+
+    <string name="info_thanks_title">Poděkování</string>
+    <string name="info_thanks_text">• PokéAPI a jeho přispěvatelé – data, obrázky a zvuky\n• AndroidX, Room, Material Components (Google, Apache 2.0)\n• Retrofit, OkHttp (Square, Apache 2.0)\n• Gson (Google, Apache 2.0)\n• Coil (Apache 2.0)\n• Material Icons (Google, Apache 2.0)\n\nPokémon a jména Pokémonů jsou ochranné známky Nintendo, Creatures Inc. a GAME FREAK inc. Tahle aplikace je neoficiální, nekomerční studentský projekt.</string>
+</resources>

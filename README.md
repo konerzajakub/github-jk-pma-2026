@@ -64,3 +64,8 @@
   - Čtyři obrazovky Domů, Profil, Nastavení a O aplikaci přes Navigation Component
   - Přepínání spodní lištou i vysouvacím bočním menu, název obrazovky je v horní liště
   - Navíc: na profilu se zadá jméno a pošle se na obrazovku s pozdravem, zpět se jde šipkou
+
+## Semestrální projekt
+
+- [PokeWander](PokeWander): hra, ve které se hráč toulá, chytá Pokémony a sbírá Pokébally
+  - Data o Pokémonech z PokéAPI, chycení Pokémoni a Pokébally v databázi Room
