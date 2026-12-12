@@ -1,47 +1,53 @@
 package com.example.pokewander
 
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.LinearLayout
-import android.widget.TextView
-import androidx.recyclerview.widget.DiffUtil
-import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.example.pokewander.data.CaughtWithSpecies
+import com.example.pokewander.databinding.ItemCaughtBinding
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class CaughtAdapter(
     private val onClick: (CaughtWithSpecies) -> Unit
-) : ListAdapter<CaughtWithSpecies, CaughtAdapter.ViewHolder>(Diff) {
+) : RecyclerView.Adapter<CaughtAdapter.CaughtViewHolder>() {
 
-    class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val imageSprite: PixelImageView = view.findViewById(R.id.imageSprite)
-        val textName: TextView = view.findViewById(R.id.textName)
-        val textSpecies: TextView = view.findViewById(R.id.textSpecies)
-        val containerTypes: LinearLayout = view.findViewById(R.id.containerTypes)
-    }
+    private var items: List<CaughtWithSpecies> = emptyList()
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = ViewHolder(
-        LayoutInflater.from(parent.context).inflate(R.layout.item_caught, parent, false)
-    )
+    class CaughtViewHolder(val binding: ItemCaughtBinding) :
+        RecyclerView.ViewHolder(binding.root)
 
-    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        val item = getItem(position)
-        val date = Formats.date(item.caught.caughtAt)
-        holder.imageSprite.loadSprite(item.species.spriteUrl)
-        holder.textName.text = item.displayName
-        holder.textSpecies.text = holder.itemView.context.getString(
-            R.string.caught_species, item.species.id, item.species.name, date
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CaughtViewHolder {
+        val binding = ItemCaughtBinding.inflate(
+            LayoutInflater.from(parent.context), parent, false
         )
-        TypeChips.fill(holder.containerTypes, item.species.types)
-        holder.itemView.setOnClickListener { onClick(item) }
+        return CaughtViewHolder(binding)
     }
 
-    object Diff : DiffUtil.ItemCallback<CaughtWithSpecies>() {
-        override fun areItemsTheSame(old: CaughtWithSpecies, new: CaughtWithSpecies) =
-            old.caught.id == new.caught.id
+    override fun onBindViewHolder(holder: CaughtViewHolder, position: Int) {
+        val item = items[position]
+        val species = item.species
 
-        override fun areContentsTheSame(old: CaughtWithSpecies, new: CaughtWithSpecies) =
-            old == new
+        val date = SimpleDateFormat("dd.MM.yyyy", Locale.getDefault())
+            .format(Date(item.caught.caughtAt))
+
+        holder.binding.imageSprite.loadSprite(species.spriteUrl)
+        holder.binding.textName.text = item.displayName()
+        holder.binding.textSpecies.text = holder.itemView.context.getString(
+            R.string.caught_species, species.id, species.name, date
+        )
+        TypeChips.show(holder.binding.textType1, holder.binding.textType2, species.types, false)
+
+        holder.itemView.setOnClickListener {
+            onClick(item)
+        }
+    }
+
+    override fun getItemCount(): Int = items.size
+
+    fun submitList(newItems: List<CaughtWithSpecies>) {
+        items = newItems
+        notifyDataSetChanged()
     }
 }

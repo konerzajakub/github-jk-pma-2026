@@ -2,41 +2,61 @@ package com.example.pokewander
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.LayoutInflater
 import android.view.View
-import android.widget.TextView
+import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
+import com.example.pokewander.data.PokemonRepository
+import com.example.pokewander.databinding.FragmentCaughtBinding
 import kotlinx.coroutines.launch
 
-class CaughtFragment : Fragment(R.layout.fragment_caught) {
+class CaughtFragment : Fragment() {
+
+    private var _binding: FragmentCaughtBinding? = null
+    private val binding get() = _binding!!
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentCaughtBinding.inflate(inflater, container, false)
+        return binding.root
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        val header = Header(view.findViewById(R.id.header))
-        header.setTitle(getString(R.string.tab_caught))
-        val textEmpty = view.findViewById<TextView>(R.id.textEmpty)
-        val recycler = view.findViewById<RecyclerView>(R.id.recyclerCaught)
+        super.onViewCreated(view, savedInstanceState)
+        binding.header.textHeaderTitle.text = getString(R.string.tab_caught)
 
+        val repository = PokemonRepository(requireContext())
+
+        // Click on a Pokémon opens its detail
         val adapter = CaughtAdapter { item ->
-            startActivity(
-                Intent(requireContext(), DetailActivity::class.java)
-                    .putExtra(DetailActivity.EXTRA_CAUGHT_ID, item.caught.id)
-            )
+            val intent = Intent(requireContext(), DetailActivity::class.java)
+            intent.putExtra("caught_id", item.caught.id)
+            startActivity(intent)
         }
-        recycler.layoutManager = LinearLayoutManager(requireContext())
-        recycler.adapter = adapter
+        binding.recyclerCaught.layoutManager = LinearLayoutManager(requireContext())
+        binding.recyclerCaught.adapter = adapter
 
+        // Flow from Room: the list refreshes itself after catching, renaming or releasing
         viewLifecycleOwner.lifecycleScope.launch {
-            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                repository.caught.collect { list ->
-                    adapter.submitList(list)
-                    header.setPill(getString(R.string.caught_count, list.size, GameRules.INVENTORY_CAPACITY))
-                    textEmpty.visibility = if (list.isEmpty()) View.VISIBLE else View.GONE
+            repository.caught.collect { list ->
+                adapter.submitList(list)
+                binding.header.textHeaderPill.text =
+                    getString(R.string.caught_count, list.size, GameRules.INVENTORY_CAPACITY)
+                if (list.isEmpty()) {
+                    binding.textEmpty.visibility = View.VISIBLE
+                } else {
+                    binding.textEmpty.visibility = View.GONE
                 }
             }
         }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 }

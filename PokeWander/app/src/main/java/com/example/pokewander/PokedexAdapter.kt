@@ -2,52 +2,58 @@ package com.example.pokewander
 
 import android.graphics.Color
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.pokewander.data.Species
+import com.example.pokewander.databinding.ItemPokedexBinding
 
-/** All Pokémon by number; undiscovered ones are shown as black silhouettes. */
-class PokedexAdapter : RecyclerView.Adapter<PokedexAdapter.ViewHolder>() {
+// All 151 Pokémon by number; the ones not caught yet are black silhouettes
+class PokedexAdapter : RecyclerView.Adapter<PokedexAdapter.PokedexViewHolder>() {
 
-    private var discovered: Map<Int, Species> = emptyMap()
+    // Discovered species by their number
+    private val discovered = mutableMapOf<Int, Species>()
 
-    fun submit(species: List<Species>) {
-        discovered = species.associateBy { it.id }
-        notifyDataSetChanged()
+    class PokedexViewHolder(val binding: ItemPokedexBinding) :
+        RecyclerView.ViewHolder(binding.root)
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PokedexViewHolder {
+        val binding = ItemPokedexBinding.inflate(
+            LayoutInflater.from(parent.context), parent, false
+        )
+        return PokedexViewHolder(binding)
     }
 
-    class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val imageSprite: PixelImageView = view.findViewById(R.id.imageSprite)
-        val textNumber: TextView = view.findViewById(R.id.textNumber)
-        val textName: TextView = view.findViewById(R.id.textName)
-    }
-
-    override fun getItemCount() = GameRules.TOTAL_POKEMON
-
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = ViewHolder(
-        LayoutInflater.from(parent.context).inflate(R.layout.item_pokedex, parent, false)
-    )
-
-    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+    override fun onBindViewHolder(holder: PokedexViewHolder, position: Int) {
         val id = position + 1
         val species = discovered[id]
         val context = holder.itemView.context
 
-        holder.imageSprite.loadSprite(species?.spriteUrl ?: spriteUrl(id))
+        holder.binding.textNumber.text = context.getString(R.string.pokedex_number, id)
+
         if (species != null) {
-            holder.imageSprite.clearColorFilter()
-            holder.imageSprite.alpha = 1f
-            holder.textName.text = species.name
+            holder.binding.imageSprite.loadSprite(species.spriteUrl)
+            holder.binding.imageSprite.clearColorFilter()
+            holder.binding.imageSprite.alpha = 1f
+            holder.binding.textName.text = species.name
         } else {
-            holder.imageSprite.setColorFilter(Color.BLACK)
-            holder.imageSprite.alpha = 0.25f
-            holder.textName.text = context.getString(R.string.pokedex_unknown)
+            holder.binding.imageSprite.loadSprite(spriteUrl(id))
+            holder.binding.imageSprite.setColorFilter(Color.BLACK)
+            holder.binding.imageSprite.alpha = 0.25f
+            holder.binding.textName.text = context.getString(R.string.pokedex_unknown)
         }
-        holder.textNumber.text = context.getString(R.string.pokedex_number, id)
     }
 
-    private fun spriteUrl(id: Int) =
-        "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/$id.png"
+    override fun getItemCount(): Int = GameRules.TOTAL_POKEMON
+
+    fun submitList(list: List<Species>) {
+        discovered.clear()
+        for (species in list) {
+            discovered[species.id] = species
+        }
+        notifyDataSetChanged()
+    }
+
+    private fun spriteUrl(id: Int): String {
+        return "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/$id.png"
+    }
 }
